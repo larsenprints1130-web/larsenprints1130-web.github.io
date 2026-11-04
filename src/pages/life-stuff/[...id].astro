@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, date } = entry.data;
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+
+const frontmatter = { title, description: summary };
+---
+
+<Page frontmatter={frontmatter}>
+  <p class="meta"><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+  <Content />
+  <p><a href="/life-stuff">Back to Life Stuff</a></p>
+</Page>

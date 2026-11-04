@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+// One entry per folder inside src/content/posts/. The order here is the order on the page.
+const groups = [
+  { folder: 'fiction_and_art', title: 'Creative' },
+  { folder: 'lifestories', title: 'Life Stories' },
+];
+
+const allPosts = await getCollection('posts', ({ data }) => !data.draft);
+
+// A post's id includes its folder, e.g. "hobbies/first-post".
+const postsIn = (folder: string) =>
+  allPosts
+    .filter((post) => post.id.startsWith(`${folder}/`))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<Base title="Life Stuff" description="Hobbies and things outside of work.">
+  <header class="page-head">
+    <h1>Life Stuff</h1>
+    <p class="lede">What I do when I'm not engineering.</p>
+  </header>
+
+<p>This page is for everything that doesn't fit under a project or a job: hobbies, travel, etc.</p>
+
+<p>I love to play D&D (when I have the time), build personal projects, play volleyball, and rock climb. 
+    I make a mean grilled cheese or breakfast sandwich, and food in general is the way to my heart.</p>
+
+<p>I don't have time to get into everything right now, but I come back soon if you're itching for more,
+    because I plan to really build this page out.</p>
+ 
+<p>Meanwhile, go follow me on <a href="https://www.instagram.com/jester_hale/?hl=en"
+  target="_blank" rel="noopener">Instagram</a> or just find me in real life and bring me coffee or give me a side quest;
+    I could probably use one or the other.</p>
+
+  {groups.map((group) => {
+    const posts = postsIn(group.folder);
+    return posts.length > 0 && (
+      <section>
+        <details><summary>{group.title}</summary>
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li>
+              <a href={`/life-stuff/${post.id}`}>
+                <h3>{post.data.title}</h3>
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                <p>{post.data.summary}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+        </details>
+      </section>
+    );
+  })}
+
+</Base>

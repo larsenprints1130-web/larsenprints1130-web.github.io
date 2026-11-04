@@ -12,6 +12,8 @@ export const visibleTags = (tags: string[]) =>
 // All published projects: pinned ones first, then the rest, newest first within each group.
 export async function getProjects() {
   const all = await getCollection('projects', ({ data }) => !data.draft);
-  const sorted = all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-  return [...sorted.filter(isPinned), ...sorted.filter((p) => !isPinned(p))];
+  const sorted = all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()); // Sort by date, newest first
+  const pinned = all.filter(isPinned);
+  const sortphabet = pinned.sort((a, b) => a.data.title.localeCompare(b.data.title));
+  return [...sortphabet.filter(isPinned), ...sorted.filter((p) => !isPinned(p))];
 }
