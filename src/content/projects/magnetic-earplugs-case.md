@@ -1,6 +1,6 @@
 ---
 title: Magnetic PPE Earplugs Case
-summary: 3D printed case with a magnetic clasp for my ever-day-carry earplugs
+summary: 3D printed case with a magnetic clasp for my every-day-carry earplugs
 image: /images/projects/earplugs-case/main.png
 date: 2026-06-24
 tags: [Pinned, 3D Printing, Laser Engraving]
