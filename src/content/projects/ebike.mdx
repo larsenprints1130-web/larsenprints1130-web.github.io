@@ -1,6 +1,6 @@
 ---
-title: Custom-Built 1000-W e-bike
-summary: An Ebike I built over the course of a summer
+title: E-Bike (1,000W, Custom)
+summary: An ebike I built over the course of summer '25
 image: /images/projects/ebike/hero.webp
 date: 2025-06-01
 tags: [Pinned, Electrical, 3D printing]
@@ -8,10 +8,106 @@ tags: [Pinned, Electrical, 3D printing]
 
 import Gallery from '../../components/Gallery.astro';
 
-## School is hard. I have far more projects than I have time.
-#### Come back soon; I will be writing an actual analysis of this project in the near future.
+## Why Build It?
+
+    In spring of 2025 I was wrapping up my first year at Liberty University and had decided to move to East Campus, which is the dorm option across a highway and up a hill. 
+        Being that the idea of walking that much every day made me tired just thinking of it, I decided I wanted an E-bike and I decided I wanted to make it as an interesting challenge.
+
+## How do you make a bike?
+
+    I still don't know. I already had this one, so I just decided to build around it.
+
+## What did I actually do?
+
+    I outfitted an old mountain bike with a 1,000W hub motor rear wheel, an appropriately sized pre-built battery, and a headlight/taillight setup.
+        Where things weren't set up to work perfectly from factory, I created 3D-printed components to mount things securely to the bike while still making them removable for servicing.
+
+    I selected 1,000 Watts because of a few factors. First, it's a readily availible spec, so it made sourcing parts easy. Second, I weighed about 240 lb at the time, which is just a lot to 
+        get up a hill. I figured I would want extra margin, so I went for a bit more than most ebikes I saw online had. Finally, I knew I would want to do a combination of assisted riding and 
+        throttle-only control. I needed more power to be able to manageably move more mass.
+
+    {/*Motor*/}<details>
+        <summary>Motor</summary>
+
+        The rear hub motor, along with the throttle grip, brake levers, and motor controller, were purchased as part of a kit on Amazon. I'm a mechnanical engineer, so while I'm comfortable 
+            with basic wiring and assembly of electrical components, I don't know much about designing or speccing them out. I decided to leave it to Amazon.
+            Besides, I get a warranty and returns through Amazon which eBay or similar platforms wouldn't afford me.
+
+        Everything went together pretty much as the provided instructions said it would. I took out the old wheel, put the provided sprocket set on the new one, and put the new wheel into the frame.
+            Since the bike had seen lots of adventure, I made sure to give it a well-earned clean while things were taken apart.
+        </details>
+    
+    {/*Battery*/}<details>
+        <summary>Battery</summary>
+
+        I didn't think twice about this step: Brand-new battery with excellent reviews straight from Amazon. I do not play with things that blow up unexpectedly. 
+            The battery came with a case that nicely strapped to the frame with no issue right away.
+
+        </details>
+
+    {/*Lights*/}<details open>
+        <summary>Lighting</summary>
+
+        This is surprisingly the system I spent the most time on, mostly on account of it requiring bespoke 3D-printed parts. Again, Amazon came in clutch with a mostly-already-wired 
+            kit which included a headlight (with built-in horn!), taillight (with turn signals), and handlebar-mounted control module.
+            
+        I had to find and purchase a high-quality XT-60 
+            splice connector to steal 48 volts from between the battery and motor controller, but that was no trouble and all the components worked well (I tested them before installing my custom mounts).
+
+        Since the kit was designed as a general solution, none of the provided hardware for the headlight or taillight was appropriate for my particular bike. To solve this, I created custom 
+            mounts for both, attaching to the handlebars and cargo rack respectively. I designed both of them with 3D-printing in mind as the method of manufacturing.
+
+        <div class="pair">
+        
+            <model-viewer src="/3d-models/headlight-mount-updated.glb" alt="3D model of case" camera-controls auto-rotate exposure="0.5"  environment-image="neutral" shadow-intensity="1" orientation="135deg 270deg 0deg"></model-viewer>
+
+            <model-viewer src="/3d-models/taillight-mount.glb" alt="3D model of case" camera-controls auto-rotate exposure="0.5"  environment-image="neutral" shadow-intensity="1" orientation="135deg 270deg 0deg"></model-viewer>
+
+            </div>
+
+        I reinforced the mounts where I thought they were likely to be subject to the most stress and printed them with ~2.5mm thick walls to ensure they would last. I considered using 
+            PETG filament for its greater toughness but wound up sticking with my PLA prototypes because they held up well after weeks of use and I didn't have any PETG in colors that I liked.
+            Once, I even dropped the bike on its side by accident; the injection-molded housing of the headlight shattered and my mount didn't even crack.
+        </details>
+
+## Performance
+
+    ![The finished bike in a field](/images/projects/ebike/empty-field.webp)
+
+    The bike runs great. I did not install the pedal speed sensor that was included with the motor kit, so I just adjust the throttle as needed and pedal. 1,000W is just over 1.3 hp, so 
+        it has enough power to do anything from help just a little to basically take over pedaling completely. Going downhill and pedaling like a madman, I've hit up to 
+        30 mph. I only ever ride while wearing a DOT-approved motorcycle helmet, since I do much of my riding in areas where I am likely to be passed by cars.
+
+    Since the bike has a lot of added weight from the battery and motor, I had to make sure the brakes are up to the task. Ultimately, that just means taking care of the cables, readjusting 
+        the tension in the cables every couple dozen miles, and keeping an eye on the caliper brake pads. Even then, braking performance is just OK, so it is among several upgrades I wish to make in the future.
+
+## What next?
+
+    I love the bike, but there's plenty left to work on. The included battery case is slowly deteriorating and offers little protection against impacts. I would like to redesign it 
+        to use some different materials and integrate the rest of the electrical components, simplifying the whole look and better protecting the electronics. In a fantasy land where I commit 
+        2 weeks to this, I would love to also integrate an ESP32, fan, and temperature sensors into the system and build a basic app to monitor things like battery temperature and power draw.
+
+        ![A basic sketch of the planned battery housing](/images/projects/ebike/battery-sketch.webp)
 
 
-<model-viewer src="/3d-models/headlight-mount.glb" alt="3D model of case" camera-controls auto-rotate exposure="0.5"  environment-image="neutral" shadow-intensity="1" orientation="135deg 270deg 0deg"></model-viewer>
-Above is 3D-model of the mount for my headlight, which you can see in the bottom image in the gallery below.
+    I actually made a lot of aesthetic changes to the bike throughout the build, but there are things I'd like to expand on. The bike was grey all over when I began, but 
+        I wound up removing several decals that had been left on it and spray-painted the water bottle holder and cargo rack to the powder blue that I think really ties the bike together.
+
+        ![A close-up picture of the cargo rack](/images/projects/ebike/cargo-rack.webp)
+
+        My vision of the bike is to have lots of pops of color on a black and chrome frame, and I'm only like 70% happy with where it's at. Changing the grips and pedals helped, but there's 
+        more work to be done if I want to call it finished.
+
+    As I said, the brakes could use an upgrade. Since I'm already using good calipers and my frame doesn't feature any mounting holes for disk brakes, switching to a new brake system means 
+        basically starting from scratch; this one is also not likely to get done unless I wind up in a pretty seriously different living situation.
+
+
+## The bitter end
+
+    My University decided to permanently ban all ebikes completely starting at the beginning of the fall semester of 2025 :(
+        
+    I wound up having to leave it at home and walk up the hill like everybody else. I'm totally not salty...
+        
+    Whatever, I have a cool ebike and some fun new experiences now. Please let me know if you have any questions!
+
 <Gallery folder="projects/ebike" />

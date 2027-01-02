@@ -66,6 +66,6 @@ I am very proud of this project. It's a very simple solution to a barely-existin
 
 I carried the earplugs and the case I made for the rest of my internship. After several weeks of daily use, the only failure point is that the pin inside the hinge mechanism seems to have broken on one end. The hinge still works but I believe the orientation I have it in and the somewhat loose fit at either end of the hinge slot contributed to a much different load case than the pin is designed for, so if I start using the earplugs day-to-day again I'll probably make one last iteration to the case tightening up the tolerances back there. As of right now, I am more than content.
 
-As I mentioned, I ultimately had to superglue the magnets in place. They haven't budged since then, and they hold the case shut even when dropping it onto concrete from pocket height. Take that, Apple.
+As I mentioned, I ultimately had to superglue the magnets in place. They haven't budged since then, and they usually hold the case shut even when dropping it onto concrete from pocket height. Take that, Apple.
 
 ![Cat Dancing GIF](/images/projects/cat-cat-dance.gif)
